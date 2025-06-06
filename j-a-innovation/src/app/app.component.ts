@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { MatGridListModule } from '@angular/material/grid-list';
 
 @Component({
   selector: 'app-root',
@@ -15,536 +13,458 @@ import { MatGridListModule } from '@angular/material/grid-list';
     RouterOutlet,
     MatToolbarModule,
     MatButtonModule,
-    MatCardModule,
-    MatIconModule,
-    MatGridListModule
+    MatIconModule
   ],
   template: `
-    <div class="blood-overlay"></div>
     <mat-toolbar class="navbar">
-      <div class="logo">
-        <span class="brand-text">ZOMBIES</span>
-        <span class="subtitle">SURVIVAL DATABASE</span>
-      </div>
-      <span class="spacer"></span>
-      <nav class="nav-links">
-        <button mat-button class="nav-button">MAPS</button>
-        <button mat-button class="nav-button">SURVIVORS</button>
-        <button mat-button class="nav-button">ARSENAL</button>
-        <button mat-button class="nav-button">SECRETS</button>
-        <button mat-button class="nav-button">INTEL</button>
-      </nav>
+      <span class="title">Call of Duty: Zombies</span>
     </mat-toolbar>
 
-    <div class="hero-section">
-      <div class="hero-content">
-        <h1 class="glitch-text">WELCOME TO THE DARKNESS</h1>
-        <p class="distorted-text">Your survival guide through the zombie apocalypse</p>
-        <button mat-raised-button class="cta-button">ENTER IF YOU DARE</button>
+    <div class="main-container">
+      <button class="scroll-arrow left" (click)="scrollLeft()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      
+      <div class="maps-container" #mapsContainer>
+        <div class="map-section ix">
+          <div class="map-title">IX</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Battle through a gladiatorial arena in ancient Rome...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section voyage">
+          <div class="map-title">Voyage of Despair</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Survive the doomed maiden voyage of the Titanic...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section classified">
+          <div class="map-title">Classified</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Infiltrate the Pentagon's darkest secrets...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section blood">
+          <div class="map-title">Blood of the Dead</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Return to Alcatraz with a dark new purpose...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section dead-of-night">
+          <div class="map-title">Dead of the Night</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Uncover the mysteries of a supernatural mansion...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section ancient-evil">
+          <div class="map-title">Ancient Evil</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Explore the depths of Delphi's ancient ruins...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section alpha-omega">
+          <div class="map-title">Alpha Omega</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Face the consequences of dimensional fractures...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-section tag">
+          <div class="map-title">Tag Der Toten</div>
+          <div class="map-content">
+            <div class="content-header">
+              <p>Conclude the Aether story in the frozen Pacific...</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="content-container">
-      <!-- Quick Links Section -->
-      <section class="quick-links">
-        <h2 class="section-title">CRITICAL INTEL</h2>
-        <mat-grid-list cols="4" rowHeight="150px" gutterSize="20">
-          <mat-grid-tile>
-            <div class="feature-card maps">
-              <div class="card-content">
-                <mat-icon>warning</mat-icon>
-                <h3>DANGER ZONES</h3>
-              </div>
-            </div>
-          </mat-grid-tile>
-          <mat-grid-tile>
-            <div class="feature-card characters">
-              <div class="card-content">
-                <mat-icon>group</mat-icon>
-                <h3>SURVIVORS</h3>
-              </div>
-            </div>
-          </mat-grid-tile>
-          <mat-grid-tile>
-            <div class="feature-card weapons">
-              <div class="card-content">
-                <mat-icon>local_fire_department</mat-icon>
-                <h3>ARSENAL</h3>
-              </div>
-            </div>
-          </mat-grid-tile>
-          <mat-grid-tile>
-            <div class="feature-card easter-eggs">
-              <div class="card-content">
-                <mat-icon>psychology</mat-icon>
-                <h3>MYSTERIES</h3>
-              </div>
-            </div>
-          </mat-grid-tile>
-        </mat-grid-list>
-      </section>
-
-      <!-- Latest Updates Section -->
-      <section class="updates-section">
-        <h2 class="section-title">LATEST TRANSMISSIONS</h2>
-        <div class="updates-grid">
-          <div class="update-card">
-            <div class="card-header">
-              <h3>⚠️ NEW OUTBREAK ZONE</h3>
-              <span class="date">TRANSMISSION: NOW</span>
-            </div>
-            <div class="card-body">
-              <p>New containment zone discovered. High-level threat detected...</p>
-            </div>
-            <div class="card-footer">
-              <button mat-button class="action-button">VIEW INTEL</button>
-            </div>
-          </div>
-
-          <div class="update-card">
-            <div class="card-header">
-              <h3>🔓 SECRET DISCOVERED</h3>
-              <span class="date">TRANSMISSION: 2H AGO</span>
-            </div>
-            <div class="card-body">
-              <p>New Easter Egg protocol uncovered in Der Eisendrache...</p>
-            </div>
-            <div class="card-footer">
-              <button mat-button class="action-button">ACCESS FILES</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured Content -->
-      <section class="featured-section">
-        <h2 class="section-title">CRITICAL INFORMATION</h2>
-        <div class="featured-grid">
-          <div class="intel-card">
-            <div class="card-header">
-              <h3>HIGH-RISK ZONES</h3>
-            </div>
-            <div class="card-content">
-              <ul class="intel-list">
-                <li>Der Riese <span class="status high">HIGH RISK</span></li>
-                <li>Kino der Toten <span class="status extreme">EXTREME</span></li>
-                <li>Origins <span class="status critical">CRITICAL</span></li>
-                <li>Der Eisendrache <span class="status high">HIGH RISK</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="intel-card">
-            <div class="card-header">
-              <h3>KNOWN SURVIVORS</h3>
-            </div>
-            <div class="card-content">
-              <ul class="intel-list">
-                <li>Tank Dempsey <span class="status">ACTIVE</span></li>
-                <li>Nikolai Belinski <span class="status">ACTIVE</span></li>
-                <li>Takeo Masaki <span class="status">ACTIVE</span></li>
-                <li>Edward Richtofen <span class="status warning">UNKNOWN</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <button class="scroll-arrow right" (click)="scrollRight()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
     </div>
   `,
   styles: [`
     :host {
       display: block;
-      min-height: 100vh;
-      background-color: #0a0a0a;
-      color: #ffffff;
-      font-family: 'Special Elite', monospace;
-    }
+      height: 100vh;
+      background-color: #000;
+      overflow: hidden;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('/assets/zombie-chronicles.png');
+      background-size: cover;
+      background-position: center 25%;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
 
-    .blood-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-image: url('/assets/blood-texture.png');
-      opacity: 0.05;
-      pointer-events: none;
-      z-index: 1;
+      @media (min-width: 2560px) {
+        background-size: 120% auto;
+        background-position: center 30%;
+      }
+
+      @media (min-width: 3840px) {
+        background-size: 130% auto;
+        background-position: center 28%;
+      }
     }
 
     .navbar {
-      background-color: rgba(0, 0, 0, 0.9);
-      border-bottom: 2px solid #ff0000;
+      background-color: rgb(0, 0, 0);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
       position: fixed;
       top: 0;
       width: 100%;
       z-index: 1000;
-      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 16px;
+      height: 45px;
     }
 
-    .logo {
+    .title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: white;
+      text-transform: uppercase;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .toolbar-actions {
       display: flex;
-      flex-direction: column;
+      gap: 8px;
+      height: 25px;
+    }
+
+    .main-container {
+      height: calc(100vh - 45px);
+      margin-top: 45px;
+      position: relative;
+      display: flex;
       align-items: flex-start;
     }
 
-    .brand-text {
-      font-size: 1.8em;
-      font-weight: 600;
-      letter-spacing: 4px;
-      color: #fff;
-      position: relative;
-      padding-left: 8px;
-      font-family: 'Inter', sans-serif;
-      
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 3px;
-        height: 70%;
-        background: #ff0000;
-      }
-    }
-
-    .subtitle {
-      font-size: 0.7em;
-      color: #999;
-      letter-spacing: 3px;
-      margin-top: 2px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
-    }
-
-    .nav-links {
-      .nav-button {
-        margin: 0 10px;
-        color: #fff;
-        font-family: 'Inter', sans-serif;
-        letter-spacing: 1px;
-        font-weight: 400;
-        font-size: 0.9em;
-        position: relative;
-        
-        &::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 0;
-          height: 2px;
-          background: #ff0000;
-          transition: width 0.3s ease;
-        }
-        
-        &:hover {
-          color: #fff;
-          
-          &::after {
-            width: 100%;
-          }
-        }
-      }
-    }
-
-    .spacer {
-      flex: 1 1 auto;
-    }
-
-    .hero-section {
-      height: 100vh;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-        url('/assets/zombies-hero.png');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+    .maps-container {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
+      height: calc(100vh - 45px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
 
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.2),
-          rgba(0, 0, 0, 0.2) 1px,
-          transparent 1px,
-          transparent 2px
-        );
-        pointer-events: none;
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      &::-webkit-scrollbar {
+        display: none;
       }
+
+      /* Hide scrollbar for IE, Edge and Firefox */
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
-    .hero-content {
-      text-align: center;
-      z-index: 2;
-      
-      h1 {
-        font-size: 4em;
-        margin-bottom: 20px;
-        letter-spacing: 5px;
-      }
+    .map-section {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      height: 100%;
+      min-width: 25vw;
+      transition: all 0.3s ease;
+      scroll-snap-align: start;
 
-      p {
-        font-size: 1.5em;
-        margin-bottom: 30px;
-        color: #999;
-      }
+              &.ancient-evil, &.voyage, &.blood, &.ix, &.dead-of-night, &.classified, &.alpha-omega, &.tag {
+          transform-origin: top;
+          padding: 0;
+          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          overflow: hidden;
+          cursor: pointer;
+          display: flex;
+          flex-direction: column;
 
-      .cta-button {
-        background-color: #ff0000;
-        color: white;
-        padding: 15px 40px;
-        font-size: 1.2em;
-        border: none;
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
+          &:hover {
+            .map-title {
+              color: #dd3333;
+              text-shadow: 0 0 15px rgba(255, 61, 61, 0.7),
+                          0 0 25px rgba(255, 61, 61, 0.5),
+                          2px 2px 2px rgba(0, 0, 0, 0.8);
+              transform: scale(1.02);
+            }
+          }
 
-        &:hover {
-          background-color: #cc0000;
-          transform: scale(1.05);
-          box-shadow: 0 0 20px #ff0000;
-        }
+                  .map-title {
+          font-family: 'Cinzel', serif;
+          font-size: 2.5rem;
+          color: #cc2222;
+          padding: 0;
+          letter-spacing: 4px;
+          position: relative;
+          z-index: 3;
+          background-color: rgb(0, 0, 0);
+          width: 100%;
+          height: 90px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          line-height: 90px;
+          text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.8);
+          font-weight: 700;
+          text-transform: uppercase;
+          transition: all 0.3s ease;
 
-        &::before {
-          content: '';
-          position: absolute;
-          top: -50%;
-          left: -50%;
-          width: 200%;
-          height: 200%;
-          background: rgba(255, 255, 255, 0.1);
-          transform: rotate(45deg);
-          z-index: 1;
           transition: all 0.3s ease;
         }
 
-        &:hover::before {
-          transform: rotate(45deg) translate(50%, 50%);
+                  .map-content {
+          position: absolute;
+          top: 90px;
+          left: 0;
+          width: 100%;
+          height: calc(100% - 90px);
+          opacity: 0;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          transform: translateY(-20px);
+          transition: all 0.3s ease;
+          z-index: 3;
+
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+              rgba(0, 0, 0, 0.5),
+              rgba(0, 0, 0, 0.3)
+            );
+            z-index: -1;
+          }
+
+                      .content-header {
+            position: relative;
+            z-index: 2;
+            padding: 1rem 2rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: linear-gradient(
+              to bottom,
+              rgba(0, 0, 0, 0.95) 0%,
+              rgba(0, 0, 0, 0.8) 40%,
+              rgba(0, 0, 0, 0.6) 60%,
+              rgba(0, 0, 0, 0.3) 80%,
+              transparent 100%
+            );
+            width: 100%;
+            min-height: 200px;
+
+            p {
+              font-size: 1.4rem;
+              margin-bottom: 1.5rem;
+              opacity: 0.9;
+              line-height: 1.6;
+              color: white;
+              font-weight: 300;
+              max-width: 600px;
+            }
+
+
+          }
         }
+
+        &:hover {
+          .map-content {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s;
+            pointer-events: auto;
+          }
+        }
+      }
+
+      &.ancient-evil .map-content {
+        background-image: url('/assets/ancient-evil.png');
+      }
+
+      &.voyage .map-content {
+        background-image: url('/assets/voyage.png');
+      }
+
+      &.blood .map-content {
+        background-image: url('/assets/blood-of-the-dead.png');
+      }
+
+      &.ix .map-content {
+        background-image: url('/assets/ix.png');
+      }
+
+      &.dead-of-night .map-content {
+        background-image: url('/assets/dead-of-the-night.png');
+      }
+
+      &.classified .map-content {
+        background-image: url('/assets/classified.png');
+      }
+
+      &.alpha-omega .map-content {
+        background-image: url('/assets/alpha-omega.png');
+      }
+
+      &.tag .map-content {
+        background-image: url('/assets/tag-der-toten.png');
       }
     }
 
-    .content-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 40px 20px;
+    .map-content {
       position: relative;
       z-index: 2;
-    }
-
-    .section-title {
-      font-size: 2.5em;
-      margin-bottom: 40px;
-      text-align: center;
-      color: #ff0000;
-      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-      letter-spacing: 3px;
-    }
-
-    .feature-card {
-      width: 100%;
-      height: 100%;
-      background-color: rgba(20, 20, 20, 0.9);
-      border: 1px solid #333;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1));
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-
-      &:hover {
-        transform: translateY(-5px);
-        border-color: #ff0000;
-        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
-
-        &::before {
-          opacity: 1;
-        }
-      }
-
-      .card-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-
-        mat-icon {
-          font-size: 2em;
-          height: 40px;
-          width: 40px;
-          margin-bottom: 10px;
-          color: #ff0000;
-        }
-
-        h3 {
-          margin: 0;
-          font-size: 1.2em;
-          letter-spacing: 2px;
-        }
-      }
-    }
-
-    .update-card {
-      background-color: rgba(20, 20, 20, 0.9);
-      border: 1px solid #333;
-      padding: 20px;
-      margin-bottom: 20px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
       transition: all 0.3s ease;
 
-      &:hover {
-        border-color: #ff0000;
-        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+      h2 {
+        font-family: 'Cinzel', serif;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: 3px;
+        font-weight: 700;
       }
 
-      .card-header {
-        margin-bottom: 15px;
-
-        h3 {
-          margin: 0;
-          color: #ff0000;
-        }
-
-        .date {
-          font-size: 0.8em;
-          color: #666;
-        }
+      p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        line-height: 1.6;
       }
 
-      .card-body {
-        color: #ccc;
-        margin-bottom: 15px;
-      }
+      .explore-button {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 12px 24px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+        width: fit-content;
 
-      .action-button {
-        color: #ff0000;
-        border: 1px solid #ff0000;
-        
         &:hover {
-          background-color: rgba(255, 0, 0, 0.1);
+          background: rgba(255, 255, 255, 0.25);
+          border-color: rgba(255, 255, 255, 0.5);
+          transform: translateY(-2px);
         }
       }
     }
 
-    .intel-card {
-      background-color: rgba(20, 20, 20, 0.9);
-      border: 1px solid #333;
-      padding: 20px;
+    .navigation-dots {
+      display: none;
+    }
 
-      .card-header {
-        margin-bottom: 20px;
-        border-bottom: 1px solid #333;
-        padding-bottom: 10px;
+    .scroll-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+      z-index: 1000;
 
-        h3 {
-          margin: 0;
-          color: #ff0000;
-        }
+      &.left {
+        left: 1rem;
       }
 
-      .intel-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+      &.right {
+        right: 1rem;
+      }
 
-        li {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px 0;
-          border-bottom: 1px solid #333;
-          
-          &:last-child {
-            border-bottom: none;
-          }
-        }
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
 
-        .status {
-          font-size: 0.8em;
-          padding: 3px 8px;
-          border-radius: 3px;
-          background-color: #1a1a1a;
-          
-          &.high {
-            color: #ff9900;
-          }
-          
-          &.extreme {
-            color: #ff0000;
-          }
-          
-          &.critical {
-            color: #ff0000;
-            animation: pulse 2s infinite;
-          }
-          
-          &.warning {
-            color: #ffff00;
-          }
-        }
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
       }
     }
 
-    .updates-grid, .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-    }
-
-    @keyframes glitch {
-      0% {
-        text-shadow: 2px 2px #ff0000, -2px -2px #00ff00;
-      }
-      25% {
-        text-shadow: -2px 2px #ff0000, 2px -2px #00ff00;
-      }
-      50% {
-        text-shadow: 2px -2px #ff0000, -2px 2px #00ff00;
-      }
-      75% {
-        text-shadow: -2px -2px #ff0000, 2px 2px #00ff00;
-      }
-      100% {
-        text-shadow: 2px 2px #ff0000, -2px -2px #00ff00;
+    @media (max-width: 1200px) {
+      .map-section {
+        min-width: 50vw;
       }
     }
 
-    @keyframes pulse {
-      0% {
-        opacity: 1;
+    @media (max-width: 768px) {
+      .map-section {
+        min-width: 100vw;
       }
-      50% {
-        opacity: 0.5;
-      }
-      100% {
-        opacity: 1;
+
+      .map-content {
+        h2 {
+          font-size: 2rem;
+        }
+
+        p {
+          font-size: 0.9rem;
+        }
       }
     }
   `]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
   title = 'COD Zombies Wiki';
+  @ViewChild('mapsContainer') mapsContainer!: ElementRef;
+
+  ngAfterViewInit() {
+    const container = this.mapsContainer.nativeElement;
+    
+    // Handle mouse wheel scrolling
+    container.addEventListener('wheel', (e: WheelEvent) => {
+      e.preventDefault();
+      container.scrollLeft += e.deltaY;
+    }, { passive: false });
+  }
+
+  scrollLeft() {
+    const container = this.mapsContainer.nativeElement;
+    container.scrollLeft -= window.innerWidth / 2;
+  }
+
+  scrollRight() {
+    const container = this.mapsContainer.nativeElement;
+    container.scrollLeft += window.innerWidth / 2;
+  }
 }
