@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,13 +12,10 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatCardModule } from '@angular/material/card';
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
     BrowserAnimationsModule,
+    AppComponent,
     MatIconModule,
     MatButtonModule,
     MatToolbarModule,
@@ -29,8 +24,6 @@ import { MatCardModule } from '@angular/material/card';
     MatDividerModule,
     MatMenuModule,
     MatCardModule
-
-
   ],
   providers: [],
   bootstrap: [AppComponent]
