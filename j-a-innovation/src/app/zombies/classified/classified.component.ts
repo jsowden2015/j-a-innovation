@@ -31,15 +31,16 @@ export class ClassifiedComponent implements OnInit {
   isBooting = true;
   bootProgress = 0;
   bootMessages = [
-    'INITIALIZING SYSTEM...',
-    'LOADING MEMORY...',
-    'ESTABLISHING CONNECTION...',
-    'ACCESSING PENTAGON DATABASE...',
-    'DECRYPTING CLASSIFIED FILES...',
+    'INITIALIZING SYSTEM',
+    'ESTABLISHING CONNECTION',
+    'ACCESSING PENTAGON DATABASE',
+    'DECRYPTING CLASSIFIED FILES',
     'SYSTEM READY'
   ];
   currentBootMessage = '';
   showContent = false;
+  ellipsis = '';
+  private ellipsisInterval: any;
 
   constructor() {
     this.typingSound = new Audio('/assets/typing-sound.mp3');
@@ -52,33 +53,34 @@ export class ClassifiedComponent implements OnInit {
 
   private startBootSequence() {
     let messageIndex = 0;
-    let charIndex = 0;
     this.isBooting = true;
     this.showContent = false;
+    this.ellipsis = '';
+    if (this.ellipsisInterval) clearInterval(this.ellipsisInterval);
 
-    const typeBootMessage = () => {
+    // Animate ellipsis
+    this.ellipsisInterval = setInterval(() => {
+      this.ellipsis = this.ellipsis.length < 3 ? this.ellipsis + '.' : '';
+    }, 350);
+
+    const showNextMessage = () => {
       if (messageIndex < this.bootMessages.length) {
-        if (charIndex < this.bootMessages[messageIndex].length) {
-          this.currentBootMessage += this.bootMessages[messageIndex][charIndex];
-          charIndex++;
-          setTimeout(typeBootMessage, 12);
-        } else {
-          this.bootProgress = ((messageIndex + 1) / this.bootMessages.length) * 100;
-          messageIndex++;
-          charIndex = 0;
-          this.currentBootMessage = '';
-          setTimeout(typeBootMessage, 250);
-        }
+        this.currentBootMessage = this.bootMessages[messageIndex];
+        this.bootProgress = ((messageIndex + 1) / this.bootMessages.length) * 100;
+        messageIndex++;
+        setTimeout(showNextMessage, 600); // Show each message for 600ms
       } else {
+        clearInterval(this.ellipsisInterval);
+        this.ellipsis = '';
         setTimeout(() => {
           this.isBooting = false;
           this.showContent = true;
           this.startTypingAnimation();
-        }, 250);
+        }, 400);
       }
     };
 
-    typeBootMessage();
+    showNextMessage();
   }
 
   private startTypingAnimation() {

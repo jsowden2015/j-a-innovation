@@ -1,4 +1,4 @@
-<mat-toolbar *ngIf="!isBooting" color="primary">
+<mat-toolbar class="navbar" *ngIf="!isBooting">
   <button mat-icon-button routerLink="/zombies" aria-label="Back">
     <mat-icon>arrow_back</mat-icon>
   </button>
@@ -7,7 +7,7 @@
 
 <div *ngIf="isBooting" class="boot-sequence">
   <div class="boot-screen">
-    <div class="boot-message">{{currentBootMessage}}<span class="cursor">|</span></div>
+    <div class="boot-message">{{currentBootMessage}}{{ellipsis}}</div>
     <div class="boot-progress">
       <div class="progress-bar" [style.width.%]="bootProgress"></div>
     </div>

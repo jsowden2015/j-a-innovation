@@ -43,8 +43,13 @@ export class LandingPageComponent implements AfterViewInit {
   ];
 
   ngAfterViewInit() {
-    // Initial animations
-    this.animateIntro();
+    this.gameCards.changes.subscribe(() => {
+      this.animateIntro();
+    });
+    // Also run once in case cards are already present
+    if (this.gameCards.length) {
+      this.animateIntro();
+    }
   }
 
   private animateIntro() {

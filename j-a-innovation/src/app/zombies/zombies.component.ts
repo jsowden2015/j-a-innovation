@@ -25,7 +25,7 @@ export class ZombiesComponent implements AfterViewInit {
   onWheel(event: WheelEvent) {
     if (this.mapsContainer && this.mapsContainer.nativeElement) {
       event.preventDefault();
-      this.mapsContainer.nativeElement.scrollLeft += event.deltaY * 2.5;
+      this.mapsContainer.nativeElement.scrollLeft += event.deltaY * 3;
     }
   }
 
