@@ -1,0 +1,18 @@
+<div class="landing-container">
+  <h1 class="title" #title>J&A Innovation</h1>
+  <p class="subtitle" #subtitle>Experience gaming excellence through our curated collection of immersive adventures</p>
+  <div class="grid-container">
+    <div *ngFor="let game of games" 
+         class="game-card" 
+         [ngClass]="game.class"
+         [routerLink]="game.route"
+         #gameCard
+         (mouseenter)="onCardHover(gameCard)"
+         (mouseleave)="onCardLeave(gameCard)">
+      <div class="content">
+        <h2 class="game-title">{{ game.title }}</h2>
+        <p class="game-description">{{ game.description }}</p>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,209 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #000;
+  background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)),
+    url('/assets/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.landing-container {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  position: relative;
+  transform: translateZ(0);
+  will-change: transform;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.3) 50%,
+      rgba(255,255,255,0) 100%);
+    transform: translateZ(0);
+  }
+}
+
+.title {
+  color: #fff;
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, #a8a8a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: 0.5rem;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  
+  @supports not (background-clip: text) {
+    background: none;
+    -webkit-text-fill-color: #fff;
+  }
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.25rem;
+  margin-bottom: 4rem;
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  max-width: 600px;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  max-width: 1400px;
+  width: 100%;
+  padding: 1rem;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.game-card {
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  cursor: pointer;
+  border-radius: 24px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.05);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  isolation: isolate;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0),
+      rgba(0, 0, 0, 0.8)
+    );
+    opacity: 0.8;
+    transition: opacity 0.15s linear;
+    will-change: opacity;
+    transform: translate3d(0, 0, 0);
+    pointer-events: none;
+  }
+
+  &:hover::before {
+    opacity: 0.6;
+  }
+
+  &.blackops4 {
+    background-image: url('/assets/blackops4.png');
+  }
+
+  &.warframe {
+    background-image: url('/assets/warframewallpaper.png');
+  }
+
+  &.helldivers {
+    background-image: url('/assets/helldivers.png');
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.game-title {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.game-description {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  font-weight: 400;
+  max-width: 80%;
+  opacity: 0.9;
+  transform: translateZ(0);
+}
+
+@media (max-width: 1200px) {
+  .grid-container {
+    gap: 2rem;
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-container {
+    padding: 3rem 1rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .game-card {
+    padding: 1.5rem;
+  }
+
+  .game-title {
+    font-size: 1.75rem;
+  }
+} 
