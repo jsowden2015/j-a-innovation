@@ -5,6 +5,10 @@ const routes: Route[] = [
   {
     path: '',
     component: ZombiesComponent
+  },
+  {
+    path: 'classified',
+    loadComponent: () => import('./classified/classified.component').then(m => m.ClassifiedComponent)
   }
 ];
 

@@ -1,0 +1,309 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #000;
+  color: #00ff00;
+  font-family: 'VT323', monospace;
+  position: relative;
+  overflow-x: hidden;
+  padding: 0;
+  margin: 0;
+
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      circle at center,
+      transparent 0%,
+      rgba(0, 0, 0, 0.2) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+.navbar {
+  background-color: #000;
+  border-bottom: 2px solid #00ff00;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  height: 45px;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.title {
+  font-family: 'VT323', monospace;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: #00ff00;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.wiki-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 45px;
+  min-height: calc(100vh - 45px);
+  position: relative;
+  z-index: 2;
+  padding: 1rem;
+}
+
+.terminal-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 2px solid #00ff00;
+  background-color: rgba(0, 0, 0, 0.8);
+
+  .terminal-title {
+    font-size: 2rem;
+    color: #00ff00;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .terminal-subtitle {
+    font-size: 1.2rem;
+    color: rgba(0, 255, 0, 0.8);
+  }
+}
+
+.terminal-menu {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 2px solid #00ff00;
+  background-color: rgba(0, 0, 0, 0.8);
+
+  .menu-item {
+    color: #00ff00;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+
+    &:hover {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.wiki-content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.wiki-section {
+  margin-bottom: 3rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 2px solid #00ff00;
+  padding: 2rem;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+
+  .section-header {
+    font-size: 1.8rem;
+    color: #00ff00;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    border-bottom: 1px solid #00ff00;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.map-info {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+
+  .map-image {
+    width: 400px;
+    height: auto;
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    filter: sepia(100%) saturate(1000%) hue-rotate(50deg) brightness(100%) contrast(100%);
+  }
+
+  .map-details {
+    flex: 1;
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: rgba(0, 255, 0, 0.9);
+      text-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+    }
+  }
+}
+
+// Grid layouts for different sections
+.location-grid,
+.weapon-grid,
+.perk-grid,
+.enemy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .map-info {
+    flex-direction: column;
+
+    .map-image {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .wiki-content {
+    padding: 1rem;
+  }
+
+  .terminal-menu {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+// Add CRT screen effect
+@keyframes flicker {
+  0% { opacity: 0.995; }
+  25% { opacity: 0.99; }
+  50% { opacity: 0.995; }
+  75% { opacity: 0.99; }
+  100% { opacity: 0.995; }
+}
+
+:host {
+  animation: flicker 1s infinite;
+}
+
+.typing-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: rgba(0, 255, 0, 0.9);
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2rem;
+  background-color: #00ff00;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.boot-sequence {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.boot-screen {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.boot-message {
+  font-size: 1.4rem;
+  color: #00ff00;
+  margin-bottom: 2rem;
+  min-height: 2rem;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.boot-progress {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(0, 255, 0, 0.2);
+  border: 1px solid #00ff00;
+  position: relative;
+  overflow: hidden;
+
+  .progress-bar {
+    height: 100%;
+    background-color: #00ff00;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  }
+}
+
+.content-container {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 

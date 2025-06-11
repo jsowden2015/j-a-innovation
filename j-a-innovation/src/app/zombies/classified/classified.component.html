@@ -1,0 +1,82 @@
+<mat-toolbar class="navbar" *ngIf="!isBooting">
+  <span class="title">CLASSIFIED - PENTAGON TERMINAL</span>
+  <div class="nav-actions">
+    <button mat-icon-button routerLink="/zombies" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="wiki-container">
+  <div class="boot-sequence" *ngIf="isBooting">
+    <div class="boot-screen">
+      <div class="boot-message">{{currentBootMessage}}<span class="cursor">|</span></div>
+      <div class="boot-progress">
+        <div class="progress-bar" [style.width.%]="bootProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-container" *ngIf="showContent">
+    <div class="terminal-header">
+      <div class="terminal-title">COMMODORE 64 TERMINAL v1.0</div>
+      <div class="terminal-subtitle">PENTAGON CLASSIFIED DATABASE</div>
+    </div>
+
+    <main class="wiki-content" #wikiContent>
+      <div class="terminal-menu">
+        <div class="menu-item" (click)="scrollToSection('overview', $event)">[OVERVIEW]</div>
+        <div class="menu-item" (click)="scrollToSection('locations', $event)">[LOCATIONS]</div>
+        <div class="menu-item" (click)="scrollToSection('easter-eggs', $event)">[EASTER EGGS]</div>
+        <div class="menu-item" (click)="scrollToSection('weapons', $event)">[WEAPONS]</div>
+        <div class="menu-item" (click)="scrollToSection('perks', $event)">[PERKS]</div>
+        <div class="menu-item" (click)="scrollToSection('enemies', $event)">[ENEMIES]</div>
+      </div>
+
+      <section id="overview" class="wiki-section">
+        <div class="section-header">*** OVERVIEW ***</div>
+        <div class="map-info">
+          <img src="/assets/classified.png" alt="Classified Map" class="map-image">
+          <div class="map-details">
+            <p #overviewText class="typing-text">{{displayedText}}<span class="cursor">|</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="locations" class="wiki-section">
+        <div class="section-header">*** KEY LOCATIONS ***</div>
+        <div class="location-grid">
+          <!-- Location cards will be added here -->
+        </div>
+      </section>
+
+      <section id="easter-eggs" class="wiki-section">
+        <div class="section-header">*** EASTER EGGS ***</div>
+        <div class="easter-egg-list">
+          <!-- Easter egg content will be added here -->
+        </div>
+      </section>
+
+      <section id="weapons" class="wiki-section">
+        <div class="section-header">*** WEAPONS ***</div>
+        <div class="weapon-grid">
+          <!-- Weapon cards will be added here -->
+        </div>
+      </section>
+
+      <section id="perks" class="wiki-section">
+        <div class="section-header">*** PERKS ***</div>
+        <div class="perk-grid">
+          <!-- Perk cards will be added here -->
+        </div>
+      </section>
+
+      <section id="enemies" class="wiki-section">
+        <div class="section-header">*** ENEMIES ***</div>
+        <div class="enemy-grid">
+          <!-- Enemy cards will be added here -->
+        </div>
+      </section>
+    </main>
+  </div>
+</div> 
