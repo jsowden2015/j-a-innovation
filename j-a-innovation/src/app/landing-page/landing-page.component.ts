@@ -31,7 +31,7 @@ export class LandingPageComponent implements AfterViewInit {
     {
       title: 'Black Ops 3',
       route: '',
-      class: '',
+      class: 'blackops3',
       description: 'Experience the future of combat with advanced weaponry and cybernetic enhancements'
     },
     {
@@ -58,6 +58,7 @@ export class LandingPageComponent implements AfterViewInit {
     gsap.set(this.gameCards.map(card => card.nativeElement), {
       opacity: 0,
       y: 50,
+      scale: 0.95,
       force3D: true
     });
 
@@ -73,7 +74,7 @@ export class LandingPageComponent implements AfterViewInit {
     tl.to(this.title.nativeElement, {
       opacity: 1,
       y: 0,
-      duration: 0.8,
+      duration: 1,
       clearProps: 'transform'
     })
     .to(this.subtitle.nativeElement, {
@@ -81,12 +82,16 @@ export class LandingPageComponent implements AfterViewInit {
       y: 0,
       duration: 0.8,
       clearProps: 'transform'
-    }, '-=0.4')
+    }, '-=0.6')
     .to(this.gameCards.map(card => card.nativeElement), {
       opacity: 1,
       y: 0,
-      duration: 0.6,
-      stagger: 0.1,
+      scale: 1,
+      duration: 0.8,
+      stagger: {
+        amount: 0.6,
+        from: "random"
+      },
       clearProps: 'transform'
     }, '-=0.4');
   }
@@ -98,7 +103,8 @@ export class LandingPageComponent implements AfterViewInit {
       duration: 0.15,
       ease: 'power1.out',
       force3D: true,
-      overwrite: true
+      overwrite: true,
+      boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)'
     });
   }
 
@@ -110,6 +116,7 @@ export class LandingPageComponent implements AfterViewInit {
       ease: 'power1.out',
       force3D: true,
       overwrite: true,
+      boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
       clearProps: 'transform'
     });
   }
