@@ -1,0 +1,92 @@
+<mat-toolbar class="navbar">
+  <span class="title">Call of Duty: Zombies</span>
+  <div class="nav-actions">
+    <button mat-icon-button routerLink="/" class="home-button">
+      <mat-icon>home</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="main-container">
+  <button class="scroll-arrow left" (click)="scrollLeft()">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  
+  <div class="maps-container" #mapsContainer>
+    <div class="map-section ix">
+      <div class="map-title">IX</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Battle through a gladiatorial arena in ancient Rome...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section voyage">
+      <div class="map-title">Voyage of Despair</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Survive the doomed maiden voyage of the Titanic...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section classified">
+      <div class="map-title">Classified</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Infiltrate the Pentagon's darkest secrets...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section blood">
+      <div class="map-title">Blood of the Dead</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Return to Alcatraz with a dark new purpose...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section dead-of-night">
+      <div class="map-title">Dead of the Night</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Uncover the mysteries of a supernatural mansion...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section ancient-evil">
+      <div class="map-title">Ancient Evil</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Explore the depths of Delphi's ancient ruins...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section alpha-omega">
+      <div class="map-title">Alpha Omega</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Face the consequences of dimensional fractures...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section tag">
+      <div class="map-title">Tag Der Toten</div>
+      <div class="map-content">
+        <div class="content-header">
+          <p>Conclude the Aether story in the frozen Pacific...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-arrow right" (click)="scrollRight()">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div> 
