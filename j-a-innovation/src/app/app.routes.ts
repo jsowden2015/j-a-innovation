@@ -9,5 +9,9 @@ export const routes: Routes = [
   { 
     path: 'zombies', 
     loadChildren: () => import('./zombies/zombies.routes').then(m => m.default)
+  },
+  {
+    path: 'warframe',
+    loadComponent: () => import('./warframe/warframe.component').then(m => m.WarframeComponent)
   }
 ]; 

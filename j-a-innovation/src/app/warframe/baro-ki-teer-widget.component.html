@@ -1,0 +1,67 @@
+@if (variant() === 'panel') {
+  <section class="baro-wiki" aria-labelledby="baro-next-heading">
+    <h2 id="baro-next-heading" class="baro-wiki-title">Next Appearance</h2>
+    @if ('active' === snapshot().phase) {
+      <p class="baro-wiki-lead">The Void Trader has surfaced at</p>
+      <p class="baro-wiki-relay">
+        {{ snapshot().relayNode }},
+        <a
+          class="baro-wiki-planet"
+          [href]="snapshot().relayPlanetWiki"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ snapshot().relayPlanet }}</a
+        >
+      </p>
+      <p class="baro-wiki-in">Scheduled to depart in</p>
+      <p class="baro-wiki-timer-block">
+        <span class="baro-wiki-timer">{{ snapshot().countdownLabel }}</span>
+      </p>
+    } @else {
+      <p class="baro-wiki-lead">The Void Trader is scheduled to arrive at</p>
+      <p class="baro-wiki-relay">
+        {{ snapshot().relayNode }},
+        <a
+          class="baro-wiki-planet"
+          [href]="snapshot().relayPlanetWiki"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ snapshot().relayPlanet }}</a
+        >
+      </p>
+      <p class="baro-wiki-in">in</p>
+      <p class="baro-wiki-timer-block">
+        <span class="baro-wiki-timer">{{ snapshot().countdownLabel }}</span>
+      </p>
+    }
+    <p class="baro-wiki-local">
+      Visit start (local):
+      <strong>{{ formatArrivalLocal(snapshot().arrivalStart) }}</strong>
+    </p>
+    <p class="baro-wiki-note">
+      Anchor: <code>BARO_NEXT_ARRIVAL_ISO</code> (UTC). If the wiki shows a different time by a
+      few minutes, adjust that constant to match the Ducat kiosk. Cadence: 14 days, up to 48h visit.
+      <a
+        href="https://wiki.warframe.com/w/Baro_Ki%27Teer"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Baro Ki&rsquo;Teer (wiki)</a
+      >.
+    </p>
+  </section>
+} @else {
+  <div class="baro-compact" role="status" aria-live="polite">
+    <span class="baro-compact-label">Void Trader</span>
+    @if ('active' === snapshot().phase) {
+      <span class="baro-compact-text"
+        >Baro at <strong>{{ snapshot().relayLine }}</strong> — departs in
+        <strong>{{ snapshot().countdownLabel }}</strong></span
+      >
+    } @else {
+      <span class="baro-compact-text"
+        >Arrives at <strong>{{ snapshot().relayLine }}</strong> in
+        <strong>{{ snapshot().countdownLabel }}</strong></span
+      >
+    }
+  </div>
+}

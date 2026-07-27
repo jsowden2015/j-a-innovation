@@ -1,6 +1,9 @@
 <div class="landing-container">
   <h1 class="title" #title>J&A Gaming Multiverse</h1>
   <p class="subtitle" #subtitle>Experience gaming excellence through our curated collection of immersive adventures</p>
+  <div class="landing-baro-wrap">
+    <app-baro-ki-teer-widget variant="compact" />
+  </div>
   <div class="grid-container">
     @for (game of games; track game) {
       <div

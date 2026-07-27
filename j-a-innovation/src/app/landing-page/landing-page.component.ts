@@ -1,19 +1,34 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, QueryList, ViewChildren } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  QueryList,
+  ViewChildren,
+  afterNextRender,
+  DestroyRef,
+  inject
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import gsap from 'gsap';
+import { BaroKiTeerWidgetComponent } from '../warframe/baro-ki-teer-widget.component';
 
 @Component({
   selector: 'app-landing-page',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BaroKiTeerWidgetComponent],
   templateUrl: './landing-page.component.html',
   styleUrls: ['./landing-page.component.scss']
 })
-export class LandingPageComponent implements AfterViewInit {
+export class LandingPageComponent {
   @ViewChild('title') title!: ElementRef;
   @ViewChild('subtitle') subtitle!: ElementRef;
   @ViewChildren('gameCard') gameCards!: QueryList<ElementRef>;
+
+  private readonly destroyRef = inject(DestroyRef);
+  private introTimeline: gsap.core.Timeline | null = null;
+  private introLocked = false;
 
   games = [
     {
@@ -24,7 +39,7 @@ export class LandingPageComponent implements AfterViewInit {
     },
     {
       title: 'WARFRAME',
-      route: '',
+      route: '/warframe',
       class: 'warframe',
       description: 'Become a space ninja in this fast-paced, free-to-play cooperative action game'
     },
@@ -42,63 +57,96 @@ export class LandingPageComponent implements AfterViewInit {
     }
   ];
 
-  ngAfterViewInit() {
-    this.gameCards.changes.subscribe(() => {
-      this.animateIntro();
+  constructor() {
+    // @ViewChildren for @for() may be empty during ngAfterViewInit; afterNextRender runs
+    // after the view (including embedded views) is stable so all game cards exist.
+    afterNextRender(() => {
+      this.runIntroWhenCardsReady();
+      this.gameCards.changes
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(() => this.runIntroWhenCardsReady());
     });
-    // Also run once in case cards are already present
-    if (this.gameCards.length) {
-      this.animateIntro();
-    }
   }
 
-  private animateIntro() {
-    // Set initial states
+  /**
+   * Runs intro only when the QueryList has cards, kills any in-flight timeline to avoid
+   * overlapping animations leaving some cards at opacity 0.
+   */
+  private runIntroWhenCardsReady() {
+    if (this.introLocked) {
+      return;
+    }
+
+    const cardEls = this.gameCards.map((card) => card.nativeElement);
+    if (
+      cardEls.length !== this.games.length ||
+      !this.title?.nativeElement ||
+      !this.subtitle?.nativeElement
+    ) {
+      return;
+    }
+
+    this.introLocked = true;
+
+    this.introTimeline?.kill();
+    this.introTimeline = null;
+
     gsap.set([this.title.nativeElement, this.subtitle.nativeElement], {
       opacity: 0,
       y: 30,
       force3D: true
     });
 
-    gsap.set(this.gameCards.map(card => card.nativeElement), {
+    gsap.set(cardEls, {
       opacity: 0,
       y: 50,
       scale: 0.95,
       force3D: true
     });
 
-    // Create timeline with better performance settings
     const tl = gsap.timeline({
       defaults: {
         ease: 'power2.out',
         force3D: true
+      },
+      onComplete: () => {
+        gsap.set(cardEls, { opacity: 1, y: 0, scale: 1 });
       }
     });
 
-    // Animate title and subtitle with optimized timing
+    this.introTimeline = tl;
+
     tl.to(this.title.nativeElement, {
       opacity: 1,
       y: 0,
       duration: 1,
       clearProps: 'transform'
     })
-    .to(this.subtitle.nativeElement, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      clearProps: 'transform'
-    }, '-=0.6')
-    .to(this.gameCards.map(card => card.nativeElement), {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.8,
-      stagger: {
-        amount: 0.6,
-        from: "random"
-      },
-      clearProps: 'transform'
-    }, '-=0.4');
+      .to(
+        this.subtitle.nativeElement,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          clearProps: 'transform'
+        },
+        '-=0.6'
+      )
+      .to(
+        cardEls,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: {
+            amount: 0.6,
+            from: 'random'
+          },
+          clearProps: 'transform'
+        },
+        '-=0.4'
+      );
   }
 
   onCardHover(card: HTMLDivElement) {

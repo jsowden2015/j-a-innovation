@@ -191,6 +191,100 @@
   margin-top: 1rem;
 }
 
+.easter-egg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 1rem;
+}
+
+.egg-entry {
+  border: 1px solid rgba(0, 255, 0, 0.45);
+  padding: 1.25rem 1.5rem;
+  background-color: rgba(0, 40, 0, 0.25);
+}
+
+.egg-title {
+  font-size: 1.15rem;
+  color: #00ff00;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.35);
+}
+
+.egg-body,
+.egg-note {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(0, 255, 0, 0.88);
+  text-shadow: 0 0 4px rgba(0, 255, 0, 0.2);
+  margin: 0 0 0.75rem;
+}
+
+.egg-note {
+  font-size: 0.95rem;
+  color: rgba(0, 255, 0, 0.72);
+  margin-bottom: 0;
+  font-style: italic;
+}
+
+.egg-steps {
+  margin: 0 0 0.75rem;
+  padding-left: 1.35rem;
+  color: rgba(0, 255, 0, 0.88);
+  line-height: 1.6;
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.egg-label {
+  color: #7fff7f;
+  font-weight: 600;
+}
+
+.wiki-section .section-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(0, 255, 0, 0.78);
+  margin: -0.5rem auto 1rem;
+  text-align: center;
+  max-width: 52rem;
+}
+
+.wiki-card {
+  border: 1px solid rgba(0, 255, 0, 0.45);
+  padding: 1.1rem 1.25rem;
+  background-color: rgba(0, 40, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wiki-card-title {
+  font-size: 1.1rem;
+  color: #00ff00;
+  margin: 0;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.35);
+}
+
+.wiki-card-meta {
+  font-size: 0.9rem;
+  color: rgba(127, 255, 127, 0.95);
+  margin: 0;
+  font-family: 'Fira Mono', 'Consolas', monospace;
+}
+
+.wiki-card-body {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(0, 255, 0, 0.88);
+  text-shadow: 0 0 4px rgba(0, 255, 0, 0.15);
+  margin: 0;
+}
+
 // Responsive design
 @media (max-width: 1200px) {
   .map-info {

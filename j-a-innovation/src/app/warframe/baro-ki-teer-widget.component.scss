@@ -1,0 +1,123 @@
+:host {
+    display: block;
+}
+
+.baro-host--panel {
+    width: 100%;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.baro-wiki {
+    text-align: center;
+    border: 1px solid rgba(201, 162, 39, 0.45);
+    background: linear-gradient(165deg, rgba(8, 18, 28, 0.92) 0%, rgba(3, 8, 14, 0.96) 100%);
+    padding: 1.35rem 1.5rem 1.15rem;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.08), 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.baro-wiki-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9a227;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.baro-wiki-lead,
+.baro-wiki-relay,
+.baro-wiki-in,
+.baro-wiki-timer-block,
+.baro-wiki-local {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(232, 244, 248, 0.92);
+}
+
+.baro-wiki-timer-block {
+    margin-bottom: 0.85rem;
+}
+
+.baro-wiki-planet {
+    color: #7eb8ff;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.baro-wiki-timer {
+    font-family: inherit;
+    color: rgba(255, 255, 255, 0.98);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.baro-wiki-local {
+    font-size: 0.9rem;
+    color: rgba(184, 236, 245, 0.72);
+}
+
+.baro-wiki-note {
+    text-align: left;
+    margin: 1rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0, 212, 255, 0.15);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: rgba(184, 236, 245, 0.5);
+
+    code {
+        font-size: 0.72rem;
+        color: rgba(94, 231, 255, 0.75);
+    }
+
+    a {
+        color: #5ee7ff;
+    }
+}
+
+.baro-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.baro-compact-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c9a227;
+}
+
+.baro-compact-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.45;
+
+    strong {
+        color: #7ee8ff;
+        font-weight: 700;
+    }
+}
+
+.baro-host--compact {
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+}
