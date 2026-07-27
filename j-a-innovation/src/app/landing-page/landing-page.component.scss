@@ -62,13 +62,6 @@
   text-shadow: 0 0 30px rgba(255, 255, 255, 0.5), 0 2px 8px #222;
 }
 
-.landing-baro-wrap {
-  width: 100%;
-  max-width: 56rem;
-  padding: 0 1.25rem;
-  margin-bottom: 3rem;
-}
-
 .subtitle {
   color: rgba(255, 255, 255, 0.8);
   font-size: 1.4rem;
@@ -223,10 +216,6 @@
     margin-bottom: 1rem;
   }
 
-  .landing-baro-wrap {
-    margin-bottom: 2.5rem;
-  }
-
   .grid-container {
     gap: 2rem;
     padding: 0.5rem;
@@ -248,11 +237,6 @@
   .subtitle {
     font-size: 1rem;
     margin-bottom: 0.85rem;
-    padding: 0 0.5rem;
-  }
-
-  .landing-baro-wrap {
-    margin-bottom: 2rem;
     padding: 0 0.5rem;
   }
 
